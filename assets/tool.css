@@ -1,0 +1,33 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.fine { font-size:.82rem; color:var(--ink-3); margin:6px 0 12px; }
+.fine.bad { color:var(--bad); }
+.fine:empty { display:none; }
+.block { margin:28px 0; }
+.cols.calc { padding:0; }
+.hero .market { margin-top:18px; max-width:420px; }
+.searchrow { display:flex; gap:8px; }
+.searchrow input { flex:1; min-width:0; }
+.btn.small { padding:6px 12px; font-size:.85rem; }
+.btn:disabled { opacity:.6; cursor:default; }
+.results { list-style:none; padding:0; margin:14px 0 0; display:grid; gap:12px; }
+.result { border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.rtop { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; }
+.code { font-family:var(--mono); font-weight:700; color:var(--tool-text); white-space:nowrap; }
+.rtop .code { font-size:1.15rem; }
+.rp { font-weight:600; }
+.rd { font-size:.88rem; color:var(--ink-2); margin-top:2px; }
+.rch { font-size:.8rem; color:var(--ink-3); margin-top:4px; }
+.ask { font-size:.9rem; margin:8px 0 4px; }
+.chnote { font-size:.88rem; margin:4px 0; }
+.chnote summary { cursor:pointer; color:var(--ink-2); }
+.chnote p { margin:6px 0 0; color:var(--ink-2); }
+.result .btn { margin-top:8px; }
+.tablewrap { overflow-x:auto; position:relative; } /* keeps the .sr label inside the scroller */
+table.edit input[type=text] { padding:7px 9px; font-size:.88rem; min-width:120px; }
+#check-body td { vertical-align:top; }
+dl.fta { margin:10px 0; font-size:.9rem; }
+dl.fta dt { font-weight:600; color:var(--ink-2); font-size:.8rem; }
+dl.fta dd { margin:0 0 8px; }
+.prose ol.gir li { margin-bottom:6px; }
+@media (max-width:640px) { .row2 { grid-template-columns:1fr; } }

@@ -1,0 +1,6 @@
+{
+  "name": "hs-ahtn-code-finder",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

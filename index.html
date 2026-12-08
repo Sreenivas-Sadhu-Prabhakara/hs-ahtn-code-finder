@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>HS &amp; AHTN code finder for exporters · Open MSME</title>
+  <meta name="description" content="Search a product in plain words — or its Hindi or Tagalog name — and get candidate HS subheadings with chapter notes, the question that decides between codes, and RoDTEP and FTA duty estimates. Free for exporters in India and the Philippines.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="HS &amp; AHTN code finder for exporters · Open MSME">
+  <meta property="og:description" content="Plain-language search to candidate HS / ITC-HS / AHTN codes, with chapter notes, RoDTEP and FTA duty estimates.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">HS code finder</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Export · India &amp; Philippines</div>
+        <h1>HS &amp; AHTN code finder</h1>
+        <p class="lede">Describe your product in plain words — or its Hindi or Tagalog name — and get candidate HS subheadings, the chapter note that matters, the one question that decides between neighbouring codes, and a quick RoDTEP or FTA duty estimate.</p>
+        <div class="who">
+          <span class="pill">First-time exporters</span>
+          <span class="pill reg">ITC-HS · AHTN · HS 2022</span>
+        </div>
+        <div class="field market">
+          <label>Exporting from</label>
+          <div class="seg" role="group" aria-label="Exporting from">
+            <button type="button" data-market="IN" aria-pressed="true">India (ITC-HS)</button>
+            <button type="button" data-market="PH" aria-pressed="false">Philippines (AHTN)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card" aria-labelledby="h-find">
+          <h2 id="h-find">Find a code</h2>
+          <form id="find-form" role="search">
+            <div class="field">
+              <label for="q">Product, material or code <span class="hint">e.g. cashew kernels, cotton t-shirt, walis tambo, 0904</span></label>
+              <div class="searchrow">
+                <input type="text" id="q" autocomplete="off" spellcheck="false">
+                <button class="btn primary" type="submit">Search</button>
+              </div>
+            </div>
+          </form>
+          <p class="fine" id="find-status" role="status" aria-live="polite">Type what the product is, what it is made of, and how it is processed.</p>
+          <ol class="results" id="results"></ol>
+        </section>
+
+        <section class="card sticky" aria-labelledby="h-check">
+          <h2 id="h-check">Check a code</h2>
+          <form id="check-form">
+            <div class="field">
+              <label for="code">Code you were given <span class="hint">2, 4, 6 or 8 digits</span></label>
+              <div class="searchrow">
+                <input type="text" id="code" autocomplete="off" inputmode="numeric" spellcheck="false">
+                <button class="btn ghost" type="submit">Check</button>
+              </div>
+            </div>
+          </form>
+          <p class="fine bad" id="check-error" role="alert"></p>
+          <table class="breakdown" id="check-table" hidden>
+            <caption class="sr">Code levels</caption>
+            <tbody id="check-body"></tbody>
+          </table>
+          <p class="fine" id="check-hint"></p>
+        </section>
+      </div>
+
+      <section class="card block" aria-labelledby="h-short">
+        <h2 id="h-short">Shortlist</h2>
+        <p class="fine" id="short-empty">Add candidates from the search. Then write the exact 8-digit line from the official schedule next to each one, and a note on why it fits. Saved in this browser only.</p>
+        <div class="tablewrap">
+          <table class="breakdown edit" id="short-table" hidden>
+            <caption class="sr">Shortlisted codes</caption>
+            <thead><tr><th>HS</th><th id="short-line-h">ITC-HS line</th><th>Description</th><th>Your note</th><th><span class="sr">Remove</span></th></tr></thead>
+            <tbody id="short-body"></tbody>
+          </table>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" id="short-csv" type="button">Download CSV</button>
+          <button class="btn ghost" id="short-clear" type="button">Clear shortlist</button>
+        </div>
+      </section>
+
+      <div class="cols calc block">
+        <section class="card" id="rodtep-card" aria-labelledby="h-rodtep">
+          <h2 id="h-rodtep">RoDTEP estimate <span class="hint">India exports</span></h2>
+          <p class="fine">Enter the rate and any per-unit cap printed against your 8-digit line in Appendix 4R (or 4RE) of the current schedule — <strong>check current rules</strong>. This tool ships no rates.</p>
+          <div class="row2">
+            <div class="field">
+              <label for="r-fob">FOB value of the shipment</label>
+              <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="r-fob" inputmode="decimal" value="1000000"></div>
+            </div>
+            <div class="field">
+              <label for="r-rate">RoDTEP rate</label>
+              <div class="inp has-suf"><input type="text" id="r-rate" inputmode="decimal" value="0.9"><span class="suf">% of FOB</span></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="r-cap">Cap per unit <span class="hint">blank if none</span></label>
+              <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="r-cap" inputmode="decimal" value=""></div>
+            </div>
+            <div class="field">
+              <label for="r-qty">Quantity <span class="hint">in the cap's unit</span></label>
+              <div class="inp"><input type="text" id="r-qty" inputmode="numeric" value=""></div>
+            </div>
+          </div>
+          <p class="fine bad" id="r-error" role="alert"></p>
+          <table class="breakdown">
+            <tbody>
+              <tr><td>Rate × FOB</td><td class="num" id="r-byrate">—</td></tr>
+              <tr><td>Cap × quantity</td><td class="num" id="r-captotal">—</td></tr>
+              <tr class="total"><td>Estimated RoDTEP</td><td class="num" id="r-benefit">—</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card" aria-labelledby="h-fta">
+          <h2 id="h-fta">Duty at destination <span class="hint">FTA preference</span></h2>
+          <div class="field">
+            <label for="f-dest">Destination</label>
+            <select id="f-dest"></select>
+          </div>
+          <dl class="fta" id="f-info"></dl>
+          <p class="fine">Look up the destination's normal (MFN) rate and the preferential rate for your line in that country's tariff schedule — <strong>check current rules</strong>, including the rules of origin your product must meet.</p>
+          <div class="field">
+            <label for="f-value">Customs value at destination <span class="hint">in your currency</span></label>
+            <div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" id="f-value" inputmode="decimal" value="1000000"></div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-mfn">MFN duty rate</label>
+              <div class="inp has-suf"><input type="text" id="f-mfn" inputmode="decimal" value="10"><span class="suf">%</span></div>
+            </div>
+            <div class="field">
+              <label for="f-pref">Preferential rate</label>
+              <div class="inp has-suf"><input type="text" id="f-pref" inputmode="decimal" value="0"><span class="suf">%</span></div>
+            </div>
+          </div>
+          <p class="fine bad" id="f-error" role="alert"></p>
+          <table class="breakdown">
+            <tbody>
+              <tr><td>Duty at MFN rate</td><td class="num" id="f-mfnduty">—</td></tr>
+              <tr><td>Duty at preferential rate</td><td class="num" id="f-prefduty">—</td></tr>
+              <tr class="total"><td>Buyer saves with a valid origin certificate</td><td class="num" id="f-saving">—</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>Every customs tariff in the world shares the same first six digits: the <strong>Harmonized System (HS)</strong> of the World Customs Organization, currently the <strong>HS 2022</strong> edition. The first two digits are the <strong>chapter</strong>, four digits the <strong>heading</strong>, six digits the <strong>subheading</strong>. India's <strong>ITC-HS</strong> (the DGFT's Indian Trade Classification, aligned with the First Schedule to the Customs Tariff Act, 1975) and the <strong>ASEAN Harmonised Tariff Nomenclature (AHTN)</strong> used by the Philippines both add two more digits to make an <strong>8-digit national tariff line</strong>. Those last two digits are not the same in India and ASEAN.</p>
+        <p>This finder searches a starter list of six-digit subheadings that small exporters in India and the Philippines often ship — spices, cashew, coconut, seafood, garments, handicrafts, furniture, jewellery, auto parts and more. It matches your words against keywords (including common Hindi and Tagalog names), plain descriptions and the legal-style text, and ranks codes that match more of your words first. Each result shows the <strong>chapter note</strong> that most often decides the case and the <strong>question that separates it from its neighbours</strong> — knitted or woven, whole or ground, fresh or prepared.</p>
+        <p>Use the result to narrow down to one six-digit subheading, then open the official schedule and pick the 8-digit line under it. Write that line in the shortlist so you have one place to show your customs broker or buyer.</p>
+
+        <h2>The General Rules of Interpretation, in brief</h2>
+        <ol class="gir">
+          <li><strong>Rule 1</strong> — Section and chapter titles are only a guide. Classify by the wording of the headings and the section and chapter notes.</li>
+          <li><strong>Rule 2</strong> — (a) an unfinished or unassembled article that already has the essential character of the finished one is classified as the finished article; (b) a reference to a material includes mixtures and articles of that material, subject to Rule 3.</li>
+          <li><strong>Rule 3</strong> — when two headings could apply: (a) the most specific description wins; (b) mixtures, composite goods and retail sets go by the material or component that gives them their essential character; (c) otherwise, the heading that comes last in numerical order.</li>
+          <li><strong>Rule 4</strong> — goods that fit no heading go with the goods they are most akin to.</li>
+          <li><strong>Rule 5</strong> — fitted cases and containers sold with their contents, and normal packing, are classified with the goods.</li>
+          <li><strong>Rule 6</strong> — subheadings are chosen the same way, comparing only subheadings at the same level.</li>
+        </ol>
+
+        <details class="assumptions">
+          <summary>Assumptions, rates and limits</summary>
+          <p><strong>No 8-digit lines and no rates are built in.</strong> National lines, RoDTEP rates and caps, and FTA preferential rates change by notification. Enter them from the current official source — <em>check current rules</em>.</p>
+          <p><strong>RoDTEP</strong> (Remission of Duties and Taxes on Exported Products) is estimated as rate % × FOB value, limited to cap per unit × quantity when you enter a cap. Eligibility depends on your line being listed in the current schedule and on the exporter category — check the current Foreign Trade Policy and Handbook of Procedures.</p>
+          <p><strong>FTA duty</strong> is estimated as an ad valorem rate on the customs value you enter. Specific or compound duties, tariff-rate quotas, and other charges at the destination are not modelled. A preference only applies if the goods meet that agreement's rules of origin and you provide the right proof of origin.</p>
+          <p>Money is handled as whole paise or centavos and rates as hundredths of a percent, rounded half-up — no floating-point drift. The shortlist and your market choice are kept in this browser's local storage and never leave your device.</p>
+        </details>
+
+        <div class="note">A starting point for classification, not a binding ruling. Confirm the code with the official schedule, your customs broker, or an advance ruling before you file a shipping bill or export declaration.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/finder.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
