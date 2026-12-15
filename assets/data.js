@@ -1,7 +1,25 @@
-/* Starter classification data for the HS & AHTN code finder.
+/* Starter classification data for the HS & AHTN code finder — the only data file in this tool.
    Codes are HS 2022 six-digit subheadings, which are identical worldwide (WCO Harmonized System).
    The 8-digit national line (ITC-HS in India, AHTN in ASEAN) is NOT listed here on purpose:
-   pick it from the current official schedule. Plain-language text is ours, not the legal text. */
+   pick it from the current official schedule. Plain-language text is ours, not the legal text.
+
+   SCOPE — this is a deliberately partial subset: subheadings that small exporters in India and the
+   Philippines most often ship, NOT the HS 2022 nomenclature, which runs to thousands of subheadings.
+   The page states the exact count, counted from LINES by HSFinder.coverage() and never written by
+   hand, and a search that finds nothing says so and points at the official nomenclature. Never pad
+   this list with guessed codes: a wrong tariff line has consequences at the border.
+
+   TO EXTEND — add one object to LINES per six-digit subheading, copied from the WCO nomenclature
+   (https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition.aspx)
+   and the national schedule it appears in:
+     { hs: "610910",      six digits, no dots — a real HS 2022 subheading
+       d:  "T-shirts...", short legal-style heading text
+       p:  "Cotton...",   plain words a non-specialist would search for
+       k:  ["tee", ...],  search keywords, including common Hindi / Tagalog names
+       a:  "Knitted?..." } the question that decides between this code and its neighbours
+   Its first two digits need an entry in CHAPTERS: { t: short title, n: plain-language note }.
+   `node --test` checks the shape, uniqueness, the chapter link, and that the page and README state
+   the real count — so growing this list makes the tests, not the prose, tell you what to update. */
 (function (root) {
   "use strict";
 
@@ -48,8 +66,7 @@
     "96": { t: "Miscellaneous manufactured articles", n: "Brooms and brushes are in 9603; brooms of twigs or other vegetable materials bound together are in 9603.10." }
   };
 
-  // hs = 6-digit HS 2022 subheading. d = short legal-style text. p = plain words. k = search keywords
-  // (incl. common Hindi/Tagalog names). a = the question that decides between neighbouring codes.
+  // One entry per HS 2022 six-digit subheading — see the file header for the shape and how to extend.
   var LINES = [
     { hs: "030617", d: "Other shrimps and prawns, frozen", p: "Frozen shrimp or prawns (not cold-water species)", k: ["shrimp", "prawn", "hipon", "jhinga", "vannamei", "tiger", "frozen", "seafood"], a: "Cooked, breaded or canned? Then Chapter 16. Cold-water shrimp (Pandalus, Crangon)? Then 0306.16." },
     { hs: "160414", d: "Prepared or preserved tunas, skipjack and bonito", p: "Canned or pouched tuna", k: ["tuna", "canned", "tinned", "skipjack", "bonito", "tulingan", "seafood"], a: "Raw frozen tuna loins are Chapter 3, not here." },

@@ -10,11 +10,17 @@
     catch (e) { return { market: "IN", short: [] }; }
   }
   var state = load();
+  var COV = F.coverage();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: keep in memory */ } }
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function cur() { return state.market === "PH" ? "PHP" : "INR"; }
   function schedule() { return state.market === "PH" ? "AHTN" : "ITC-HS"; }
+
+  // The page states the coverage counts as static text; re-assert them from the data so they cannot drift.
+  function setAll(cls, text) { document.querySelectorAll("." + cls).forEach(function (n) { n.textContent = text; }); }
+  setAll("cov-sub", COV.subheadings + " HS 2022 six-digit subheadings");
+  setAll("cov-ch", COV.chapters + " chapters");
 
   // ---- market ----
   var segs = document.querySelectorAll("[data-market]");
@@ -52,13 +58,33 @@
     return li;
   }
 
+  // A no-match has to say so in the list itself: an empty list reads as "your product has no code".
+  function noMatchItem(res, q) {
+    var li = el("li", "note nomatch");
+    var p = el("p");
+    p.appendChild(el("strong", null, "Not in this tool's subset. "));
+    p.appendChild(document.createTextNode(res.mode === "nocode"
+      ? "No subheading beginning " + F.formatCode(q) + " is among the " + COV.subheadings + " subheadings described here. The code may still be a valid one."
+      : "None of the " + COV.subheadings + " subheadings described here matches those words. That does not mean your product has no HS code — every traded good has one, and most of the HS is outside this subset."));
+    li.appendChild(p);
+    var p2 = el("p", null, res.mode === "nocode"
+      ? "Confirm it in the official nomenclature: "
+      : "Try simpler words first — the material (cotton, steel, bamboo) or the product type (shirt, basket, oil). If it is still not here, consult the official nomenclature rather than the nearest code that looks close: ");
+    var a = el("a", null, "official sources"); a.href = "#sources";
+    p2.appendChild(a); p2.appendChild(document.createTextNode("."));
+    li.appendChild(p2);
+    return li;
+  }
+
   function runSearch() {
     var q = $("q").value, res = F.search(q), list = $("results"), st = $("find-status");
     list.textContent = "";
     if (res.mode === "empty") { st.textContent = "Type what the product is, what it is made of, and how it is processed."; return; }
     res.results.forEach(function (r) { list.appendChild(resultItem(r)); });
-    if (!res.results.length) st.textContent = res.mode === "code" ? "No starter entries under that code — try words instead, or check it in the official schedule." : "No match. Try simpler words: the material (cotton, steel, bamboo) or the product type (shirt, basket, oil).";
-    else st.textContent = res.results.length + " candidate" + (res.results.length > 1 ? "s" : "") + (res.mode === "code" ? " under " + F.formatCode(q) : ", best match first") + "." + (res.unmatched.length ? " No match for: " + res.unmatched.join(", ") + "." : "");
+    if (!res.results.length) {
+      list.appendChild(noMatchItem(res, q));
+      st.textContent = "No match in this tool's subset of " + COV.subheadings + " subheadings — see the note below.";
+    } else st.textContent = res.results.length + " candidate" + (res.results.length > 1 ? "s" : "") + (res.mode === "code" ? " under " + F.formatCode(q) : ", best match first") + "." + (res.unmatched.length ? " No match for: " + res.unmatched.join(", ") + "." : "");
   }
   $("find-form").addEventListener("submit", function (e) { e.preventDefault(); runSearch(); });
   var tmr; $("q").addEventListener("input", function () { clearTimeout(tmr); tmr = setTimeout(runSearch, 150); });

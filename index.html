@@ -38,6 +38,7 @@
           <span class="pill">First-time exporters</span>
           <span class="pill reg">ITC-HS · AHTN · HS 2022</span>
         </div>
+        <p class="note scope">Coverage: this tool searches <span class="cov-sub">84 HS 2022 six-digit subheadings</span> across <span class="cov-ch">37 chapters</span> — a starter subset of goods small exporters in India and the Philippines commonly ship, <strong>not the full HS nomenclature</strong>. Most products are not in it. If yours is missing, take the code from the <a href="#sources">official sources</a> below rather than a near neighbour that looks close.</p>
         <div class="field market">
           <label>Exporting from</label>
           <div class="seg" role="group" aria-label="Exporting from">
@@ -171,7 +172,7 @@
       <section class="prose">
         <h2>How it works</h2>
         <p>Every customs tariff in the world shares the same first six digits: the <strong>Harmonized System (HS)</strong> of the World Customs Organization, currently the <strong>HS 2022</strong> edition. The first two digits are the <strong>chapter</strong>, four digits the <strong>heading</strong>, six digits the <strong>subheading</strong>. India's <strong>ITC-HS</strong> (the DGFT's Indian Trade Classification, aligned with the First Schedule to the Customs Tariff Act, 1975) and the <strong>ASEAN Harmonised Tariff Nomenclature (AHTN)</strong> used by the Philippines both add two more digits to make an <strong>8-digit national tariff line</strong>. Those last two digits are not the same in India and ASEAN.</p>
-        <p>This finder searches a starter list of six-digit subheadings that small exporters in India and the Philippines often ship — spices, cashew, coconut, seafood, garments, handicrafts, furniture, jewellery, auto parts and more. It matches your words against keywords (including common Hindi and Tagalog names), plain descriptions and the legal-style text, and ranks codes that match more of your words first. Each result shows the <strong>chapter note</strong> that most often decides the case and the <strong>question that separates it from its neighbours</strong> — knitted or woven, whole or ground, fresh or prepared.</p>
+        <p>This finder searches a starter subset of <span class="cov-sub">84 HS 2022 six-digit subheadings</span> across <span class="cov-ch">37 chapters</span> — goods that small exporters in India and the Philippines often ship: spices, cashew, coconut, seafood, garments, handicrafts, furniture, jewellery, auto parts and more. The HS itself runs to thousands of subheadings across chapters 01–97, so a product missing here is normal and says nothing about whether it has a code; every traded good has one. It matches your words against keywords (including common Hindi and Tagalog names), plain descriptions and the legal-style text, and ranks codes that match more of your words first. Each result shows the <strong>chapter note</strong> that most often decides the case and the <strong>question that separates it from its neighbours</strong> — knitted or woven, whole or ground, fresh or prepared.</p>
         <p>Use the result to narrow down to one six-digit subheading, then open the official schedule and pick the 8-digit line under it. Write that line in the shortlist so you have one place to show your customs broker or buyer.</p>
 
         <h2>The General Rules of Interpretation, in brief</h2>
@@ -184,8 +185,20 @@
           <li><strong>Rule 6</strong> — subheadings are chosen the same way, comparing only subheadings at the same level.</li>
         </ol>
 
+        <h2 id="sources">Official sources</h2>
+        <p>These are the authoritative places to confirm a code — or to find one this tool does not carry. The tool itself makes no network calls; these are plain links you open yourself.</p>
+        <ul class="sources">
+          <li><a href="https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition.aspx" target="_blank" rel="noopener noreferrer">World Customs Organization — HS Nomenclature 2022 edition</a> · the six-digit subheadings and the legal section and chapter notes, worldwide</li>
+          <li><a href="https://atr.asean.org/" target="_blank" rel="noopener noreferrer">ASEAN Trade Repository</a> · AHTN and each member state's tariff schedule, including the Philippines</li>
+          <li><a href="https://finder.tariffcommission.gov.ph/" target="_blank" rel="noopener noreferrer">Philippine Tariff Finder — Tariff Commission</a> · the Philippine AHTN tariff lines and applied rates</li>
+          <li><a href="https://www.dgft.gov.in/CP/?opt=itchs-import-export" target="_blank" rel="noopener noreferrer">DGFT — ITC(HS) import and export schedules (India)</a> · India's 8-digit lines and the policy condition against each</li>
+          <li><a href="https://www.cbic.gov.in/" target="_blank" rel="noopener noreferrer">CBIC — Indian customs tariff and notifications</a> · the First Schedule to the Customs Tariff Act, 1975, and amending notifications</li>
+        </ul>
+        <p>Your customs broker, or a written advance ruling from the customs authority, is what makes a classification binding. This tool cannot.</p>
+
         <details class="assumptions">
           <summary>Assumptions, rates and limits</summary>
+          <p><strong>Coverage is a subset, by design.</strong> <span class="cov-sub">84 HS 2022 six-digit subheadings</span> across <span class="cov-ch">37 chapters</span> are described here. A search that returns nothing means the product is not in this subset — it does not mean the product has no code. No codes are invented to fill gaps: a wrong tariff line has customs consequences. The whole dataset is one file, <code>assets/data.js</code>, with its shape documented at the top so it can be extended from the official nomenclature.</p>
           <p><strong>No 8-digit lines and no rates are built in.</strong> National lines, RoDTEP rates and caps, and FTA preferential rates change by notification. Enter them from the current official source — <em>check current rules</em>.</p>
           <p><strong>RoDTEP</strong> (Remission of Duties and Taxes on Exported Products) is estimated as rate % × FOB value, limited to cap per unit × quantity when you enter a cap. Eligibility depends on your line being listed in the current schedule and on the exporter category — check the current Foreign Trade Policy and Handbook of Procedures.</p>
           <p><strong>FTA duty</strong> is estimated as an ad valorem rate on the customs value you enter. Specific or compound duties, tariff-rate quotas, and other charges at the destination are not modelled. A preference only applies if the goods meet that agreement's rules of origin and you provide the right proof of origin.</p>

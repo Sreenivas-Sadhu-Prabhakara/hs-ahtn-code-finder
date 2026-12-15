@@ -38,12 +38,21 @@
 
   var INDEX = buildIndex(D.LINES, D.CHAPTERS);
 
+  // What the shipped subset actually covers — counted from data.js, never written down by hand,
+  // so the UI and the README can be checked against it instead of drifting.
+  function coverage() {
+    var ch = {}, hd = {};
+    D.LINES.forEach(function (ln) { ch[ln.hs.slice(0, 2)] = 1; hd[ln.hs.slice(0, 4)] = 1; });
+    return { subheadings: D.LINES.length, chapters: Object.keys(ch).length, headings: Object.keys(hd).length };
+  }
+
   function enrich(ln, score, matched) {
     var ch = D.CHAPTERS[ln.hs.slice(0, 2)] || null;
     return { hs: ln.hs, code: formatCode(ln.hs), d: ln.d, p: ln.p, a: ln.a, chapter: ln.hs.slice(0, 2), chapterTitle: ch ? ch.t : "", chapterNote: ch ? ch.n : "", score: score, matched: matched };
   }
 
   // Returns { results, unmatched, mode }. Results ranked by query words matched, then weight.
+  // mode "nomatch" / "nocode" mean nothing in this tool's subset matched — not that no HS code exists.
   function search(query, limit) {
     limit = limit || 12;
     var q = String(query || "").trim();
@@ -52,7 +61,7 @@
     if (/^\d{2,10}$/.test(dg)) {
       var pre = dg.slice(0, 6);
       var hits = D.LINES.filter(function (ln) { return ln.hs.indexOf(pre) === 0; });
-      return { results: hits.slice(0, limit).map(function (ln) { return enrich(ln, 0, []); }), unmatched: [], mode: "code" };
+      return { results: hits.slice(0, limit).map(function (ln) { return enrich(ln, 0, []); }), unmatched: [], mode: hits.length ? "code" : "nocode" };
     }
     var qt = tokens(q).filter(function (t, i, a) { return a.indexOf(t) === i; });
     if (!qt.length) return { results: [], unmatched: [], mode: "empty" };
@@ -73,7 +82,7 @@
     return {
       results: scored.slice(0, limit).map(function (s) { return enrich(s.ix.line, Math.round(s.score * 10) / 10, s.matched); }),
       unmatched: qt.filter(function (t) { return !seen[t]; }),
-      mode: "words"
+      mode: scored.length ? "words" : "nomatch"
     };
   }
 
@@ -194,7 +203,7 @@
   function agreements(origin) { return D.AGREEMENTS[origin] || []; }
 
   var api = {
-    stem: stem, tokens: tokens, search: search, formatCode: formatCode, checkCode: checkCode,
+    stem: stem, tokens: tokens, search: search, coverage: coverage, formatCode: formatCode, checkCode: checkCode,
     parseMoney: parseMoney, parseRate: parseRate, parseQty: parseQty, pct: pct, rodtep: rodtep,
     ftaSaving: ftaSaving, formatMinor: formatMinor, csvCell: csvCell, shortlistCSV: shortlistCSV,
     agreements: agreements, DATA: D

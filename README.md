@@ -10,8 +10,8 @@ Live: <https://sreenivas-sadhu-prabhakara.github.io/hs-ahtn-code-finder/>
 
 ## What it does
 
-- **Keyword search** over a starter list of 84 HS 2022 six-digit subheadings that small
-  exporters commonly ship (spices, cashew, coconut, seafood, rice, garments, home textiles,
+- **Keyword search** over a starter subset of 84 HS 2022 six-digit subheadings across 37 chapters
+  that small exporters commonly ship (spices, cashew, coconut, seafood, rice, garments, home textiles,
   handicrafts, furniture, jewellery, cosmetics, auto parts, solar panels and more). Keywords
   include common Hindi and Tagalog names (*kaju*, *haldi*, *kasoy*, *walis tambo*, *bigas*…).
   Plurals are normalised, partial words match by prefix, and codes matching more of your
@@ -45,6 +45,17 @@ would otherwise guess an HS code from a web search.
 | India's FTAs/CEPAs (AITIGA, India–Japan CEPA, India–Korea CEPA, India–UAE CEPA, India–Australia ECTA, ISFTA, SAFTA, India–Mauritius CECPA, India–EFTA TEPA) | Destination → agreement → proof of origin; rates are user inputs |
 | ASEAN and Philippine agreements (ATIGA Form D, ACFTA Form E, AKFTA Form AK, AJCEP Form AJ, PJEPA, AIFTA Form AI, AANZFTA, RCEP, PH–EFTA FTA; EU GSP+ with REX) | Same; preferential rates are user inputs |
 
+## Official sources
+
+Linked from the page itself (under **Official sources**), so a user whose product is outside the
+subset can get the authoritative code rather than a near neighbour:
+
+- [WCO — HS Nomenclature 2022 edition](https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition.aspx)
+- [ASEAN Trade Repository](https://atr.asean.org/) — AHTN and member states' tariff schedules
+- [Philippine Tariff Finder — Tariff Commission](https://finder.tariffcommission.gov.ph/)
+- [DGFT — ITC(HS) import and export schedules (India)](https://www.dgft.gov.in/CP/?opt=itchs-import-export)
+- [CBIC — Indian customs tariff and notifications](https://www.cbic.gov.in/)
+
 ## Install and run
 
 It is a static page — no build step, no dependencies, no network calls.
@@ -67,8 +78,16 @@ node --test
   differ between India and ASEAN. Each is a field you fill from the current source — *check
   current rules*. Agreement names are listed for orientation; check that the agreement is in
   force for your destination and that your goods meet its rules of origin.
-- The starter list covers 84 subheadings, not the full ~5,600-subheading HS. Codes outside it
-  can still be checked for structure but are not described.
+- **Coverage is a subset, and the page says so.** The dataset describes 84 HS 2022 six-digit
+  subheadings across 37 chapters — the HS itself runs to thousands of subheadings across chapters
+  01–97. The hero of the page states the count, a search that finds nothing says *not in this
+  tool's subset* and links the official nomenclature, and a code outside the subset is still
+  checked for structure but reported as not described here. **No codes are invented to fill
+  gaps**: a wrong tariff line has consequences at the border. The counts above are counted from
+  the data by `HSFinder.coverage()` and asserted against this file and `index.html` by
+  `node --test`, so they cannot go stale.
+- **To extend the dataset**: add entries to `LINES` in `assets/data.js` — one file, with the shape
+  of an entry and the official sources to copy it from documented in the file header.
 - Plain-language descriptions and chapter notes are summaries written for this tool, not the
   legal text. The stemmer is deliberately simple (English plurals only).
 - RoDTEP is modelled as one ad valorem rate with an optional per-unit cap; FTA duty as one

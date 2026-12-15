@@ -30,4 +30,7 @@ dl.fta { margin:10px 0; font-size:.9rem; }
 dl.fta dt { font-weight:600; color:var(--ink-2); font-size:.8rem; }
 dl.fta dd { margin:0 0 8px; }
 .prose ol.gir li { margin-bottom:6px; }
+.prose ul.sources li { margin-bottom:8px; }
+.hero .note.scope { margin:16px 0 0; max-width:62ch; }
+.results li.note { margin:0; }
 @media (max-width:640px) { .row2 { grid-template-columns:1fr; } }

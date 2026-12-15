@@ -1,10 +1,13 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const F = require("../assets/finder.js");
 const D = F.DATA;
 
 const top = (q) => F.search(q).results[0];
+const repoFile = (name) => fs.readFileSync(path.join(__dirname, "..", name), "utf8");
 
 test("dataset is well-formed: 6-digit codes, unique, known chapter, keywords, deciding hint", () => {
   const seen = new Set();
@@ -16,6 +19,41 @@ test("dataset is well-formed: 6-digit codes, unique, known chapter, keywords, de
     assert.ok(ln.k.length && ln.d && ln.p && ln.a, "incomplete " + ln.hs);
   }
   for (const ch of Object.keys(D.CHAPTERS)) assert.match(ch, /^\d{2}$/);
+});
+
+test("coverage is counted from the data file", () => {
+  const cov = F.coverage();
+  assert.equal(cov.subheadings, D.LINES.length);
+  assert.equal(cov.chapters, new Set(D.LINES.map((l) => l.hs.slice(0, 2))).size);
+  assert.equal(cov.headings, new Set(D.LINES.map((l) => l.hs.slice(0, 4))).size);
+  assert.ok(cov.chapters <= Object.keys(D.CHAPTERS).length);
+});
+
+// The whole point of the scope fix: a user must be told the real coverage on the page, not only in
+// the README. Both state it as text, so these assertions fail the moment the dataset grows or shrinks.
+test("the page and the README state the real coverage, in the UI and not only in docs", () => {
+  const cov = F.coverage();
+  const claims = (txt, re) => [...txt.matchAll(re)].map((m) => Number(m[1]));
+  for (const name of ["index.html", "README.md"]) {
+    const txt = repoFile(name);
+    const subs = claims(txt, /(\d+) HS 2022 six-digit subheadings/g);
+    const chs = claims(txt, /(\d+) chapters/g);
+    assert.ok(subs.length, name + " states no subheading count");
+    assert.ok(chs.length, name + " states no chapter count");
+    for (const n of subs) assert.equal(n, cov.subheadings, name + " claims " + n + " subheadings");
+    for (const n of chs) assert.equal(n, cov.chapters, name + " claims " + n + " chapters");
+  }
+  const html = repoFile("index.html");
+  assert.match(html, /class="note scope"/);                      // coverage banner is in the hero, above the fold
+  assert.match(html, /id="sources"/);                            // official sources the no-match note links to
+  assert.match(html, /wcoomd\.org[^"]*hs-nomenclature-2022/);    // WCO HS nomenclature
+  assert.match(html, /atr\.asean\.org/);                         // ASEAN AHTN / member tariff schedules
+  assert.match(html, /finder\.tariffcommission\.gov\.ph/);       // Philippine tariff schedule
+  assert.match(html, /dgft\.gov\.in[^"]*itchs/);                 // India ITC-HS
+  assert.match(html, /cbic\.gov\.in/);                           // India customs tariff
+  const app = repoFile("assets/app.js");
+  assert.match(app, /Not in this tool's subset/);                // no-match renders a note, never an empty list
+  assert.match(app, /official sources/);
 });
 
 test("stem and tokens normalise plurals, punctuation and stop words", () => {
@@ -70,6 +108,19 @@ test("numeric queries browse by code prefix", () => {
   assert.deepEqual(r.results.map((x) => x.hs), ["080111", "080112", "080131", "080132"]);
   assert.deepEqual(F.search("6109.10.00").results.map((x) => x.hs), ["610910"]);
   assert.equal(F.search("09").results.length, D.LINES.filter((l) => l.hs.startsWith("09")).length);
+});
+
+// Was "words" / "code" with an empty results array, which the page rendered as nothing at all.
+test("a search with no hits is a reported subset miss, not a silent empty list", () => {
+  const miss = F.search("titanium centrifuge rotor");
+  assert.equal(miss.mode, "nomatch");
+  assert.deepEqual(miss.results, []);
+  assert.deepEqual(miss.unmatched, ["titanium", "centrifuge", "rotor"]);
+  const code = F.search("2915");
+  assert.equal(code.mode, "nocode");
+  assert.deepEqual(code.results, []);
+  assert.equal(F.search("0801").mode, "code");    // real hits keep the browse mode
+  assert.equal(F.search("turmeric").mode, "words");
 });
 
 test("formatCode renders AHTN-style dotted codes", () => {
