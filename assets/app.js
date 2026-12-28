@@ -147,13 +147,22 @@
     if (qty === null) bad.push("Quantity must be a whole number.");
     if (!bad.length && cap > 0n && qty === 0n) bad.push("Enter the quantity so the cap can be applied.");
     $("r-error").textContent = bad.join(" ");
+    // "today" is taken now, not when the page loaded, so a tab left open past the cut-off is judged afresh.
+    var v = F.rodtepValidity($("r-leo").value, F.isoDay(new Date()));
+    $("r-validity").textContent = v.confirmed
+      ? "RoDTEP is notified for a Let Export Order up to " + v.notifiedTo + " (" + v.source + "); the LEO date decides. " +
+        (v.byToday ? "If this shipment's LEO falls after that day, its validity is not confirmed." : "")
+      : "Scheme validity not confirmed: RoDTEP is notified only for a Let Export Order up to " + v.notifiedTo + " (" + v.source +
+        "), and " + (v.byToday ? "today is later — enter the LEO date if the goods were let for export by then." : "this LEO is later. No extension had been found on 29 December 2026.");
+    $("r-validity").className = v.confirmed ? "fine" : "fine bad";
     if (bad.length) { ["r-byrate", "r-captotal", "r-benefit"].forEach(function (id) { $(id).textContent = "—"; }); return; }
     var r = F.rodtep(fob, rate, cap, qty);
     $("r-byrate").textContent = F.formatMinor(r.byRate, "INR");
     $("r-captotal").textContent = r.capTotal === null ? "no cap" : F.formatMinor(r.capTotal, "INR");
-    $("r-benefit").textContent = F.formatMinor(r.benefit, "INR") + (r.capped ? " (capped)" : "");
+    $("r-benefit").textContent = v.confirmed ? F.formatMinor(r.benefit, "INR") + (r.capped ? " (capped)" : "") : "scheme validity not confirmed";
   }
-  ["r-fob", "r-rate", "r-cap", "r-qty"].forEach(function (id) { $(id).addEventListener("input", renderRodtep); });
+  ["r-fob", "r-rate", "r-cap", "r-qty", "r-leo"].forEach(function (id) { $(id).addEventListener("input", renderRodtep); });
+  $("r-leo").addEventListener("change", renderRodtep);
 
   // ---- FTA ----
   function renderFta() {
@@ -161,6 +170,7 @@
     info.textContent = "";
     if (a) {
       info.appendChild(el("dt", null, "Agreement")); info.appendChild(el("dd", null, a.fta));
+      if (a.from) { info.appendChild(el("dt", null, "In force from")); info.appendChild(el("dd", null, a.from + " — no preference under it for goods imported before that day")); }
       info.appendChild(el("dt", null, "Proof of origin")); info.appendChild(el("dd", null, a.proof));
     }
     var v = F.parseMoney($("f-value").value), m = F.parseRate($("f-mfn").value), p = F.parseRate($("f-pref").value);

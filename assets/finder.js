@@ -202,11 +202,23 @@
 
   function agreements(origin) { return D.AGREEMENTS[origin] || []; }
 
+  // Whether RoDTEP is notified for a Let Export Order on `leo` (YYYY-MM-DD). With no LEO entered the
+  // estimate is judged by `today`, since a shipment not yet let for export cannot get an earlier LEO.
+  function rodtepValidity(leo, today) {
+    var day = leo || today, to = D.RODTEP.notifiedTo;
+    return { confirmed: day <= to, on: day, byToday: !leo, notifiedTo: to, source: D.RODTEP.source };
+  }
+
+  // YYYY-MM-DD for a Date, in local time.
+  function isoDay(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
   var api = {
     stem: stem, tokens: tokens, search: search, coverage: coverage, formatCode: formatCode, checkCode: checkCode,
     parseMoney: parseMoney, parseRate: parseRate, parseQty: parseQty, pct: pct, rodtep: rodtep,
     ftaSaving: ftaSaving, formatMinor: formatMinor, csvCell: csvCell, shortlistCSV: shortlistCSV,
-    agreements: agreements, DATA: D
+    agreements: agreements, rodtepValidity: rodtepValidity, isoDay: isoDay, DATA: D
   };
   root.HSFinder = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

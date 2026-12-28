@@ -219,3 +219,24 @@ test("agreements list per origin market", () => {
   assert.ok(F.agreements("PH").some((a) => /ATIGA/.test(a.fta) && /Form D/.test(a.proof)));
   assert.deepEqual(F.agreements("XX"), []);
 });
+
+test("India's 2026 agreements are listed with their start dates, and the EU one is not", () => {
+  const byDest = Object.fromEntries(F.agreements("IN").map((a) => [a.dest, a]));
+  assert.equal(byDest["Oman"].from, "2026-06-01");
+  assert.equal(byDest["United Kingdom"].from, "2026-07-15");
+  assert.equal(byDest["New Zealand"].from, "2026-10-20");
+  for (const d of ["Oman", "United Kingdom", "New Zealand"]) assert.match(byDest[d].proof, /product rule/);
+  assert.ok(!F.agreements("IN").some((a) => /European Union/.test(a.dest)), "India-EU is not in force");
+});
+
+test("RoDTEP is confirmed only for a Let Export Order up to 31 December 2026", () => {
+  assert.equal(F.rodtepValidity("2026-12-31", "2027-03-01").confirmed, true);  // last notified day
+  assert.equal(F.rodtepValidity("2027-01-01", "2026-12-29").confirmed, false); // first day after
+  // No LEO entered: judged by today, taken at the moment of entry.
+  assert.equal(F.rodtepValidity("", "2026-12-31").confirmed, true);
+  const v = F.rodtepValidity("", "2027-01-01");
+  assert.equal(v.confirmed, false);
+  assert.equal(v.byToday, true);
+  assert.match(v.source, /41\/2026-27/);
+  assert.equal(F.isoDay(new Date(2027, 0, 1)), "2027-01-01");
+});

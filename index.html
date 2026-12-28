@@ -126,6 +126,11 @@
               <div class="inp"><input type="text" id="r-qty" inputmode="numeric" value=""></div>
             </div>
           </div>
+          <div class="field">
+            <label for="r-leo">Let Export Order date <span class="hint">blank for a shipment not yet let</span></label>
+            <div class="inp"><input type="date" id="r-leo"></div>
+          </div>
+          <p class="fine" id="r-validity"></p>
           <p class="fine bad" id="r-error" role="alert"></p>
           <table class="breakdown">
             <tbody>
@@ -200,8 +205,8 @@
           <summary>Assumptions, rates and limits</summary>
           <p><strong>Coverage is a subset, by design.</strong> <span class="cov-sub">84 HS 2022 six-digit subheadings</span> across <span class="cov-ch">37 chapters</span> are described here. A search that returns nothing means the product is not in this subset — it does not mean the product has no code. No codes are invented to fill gaps: a wrong tariff line has customs consequences. The whole dataset is one file, <code>assets/data.js</code>, with its shape documented at the top so it can be extended from the official nomenclature.</p>
           <p><strong>No 8-digit lines and no rates are built in.</strong> National lines, RoDTEP rates and caps, and FTA preferential rates change by notification. Enter them from the current official source — <em>check current rules</em>.</p>
-          <p><strong>RoDTEP</strong> (Remission of Duties and Taxes on Exported Products) is estimated as rate % × FOB value, limited to cap per unit × quantity when you enter a cap. Eligibility depends on your line being listed in the current schedule and on the exporter category — check the current Foreign Trade Policy and Handbook of Procedures.</p>
-          <p><strong>FTA duty</strong> is estimated as an ad valorem rate on the customs value you enter. Specific or compound duties, tariff-rate quotas, and other charges at the destination are not modelled. A preference only applies if the goods meet that agreement's rules of origin and you provide the right proof of origin.</p>
+          <p><strong>RoDTEP</strong> (Remission of Duties and Taxes on Exported Products) is estimated as rate % × FOB value, limited to cap per unit × quantity when you enter a cap. <strong>It is notified only for a Let Export Order dated up to 31 December 2026</strong> (DGFT Notification 41/2026-27; the LEO date decides, CBIC Circular 55/2026-Customs). No extension had been found on 29 December 2026, so for a later LEO — or, with none entered, from 1 January 2027 — the card shows <em>scheme validity not confirmed</em> instead of an amount. Eligibility depends on your line being listed in the current schedule and on the exporter category — check the current Foreign Trade Policy and Handbook of Procedures.</p>
+          <p><strong>FTA duty</strong> is estimated as an ad valorem rate on the customs value you enter. Specific or compound duties, tariff-rate quotas, and other charges at the destination are not modelled. A preference only applies if the goods meet that agreement's rules of origin and you provide the right proof of origin. India's agreements with <strong>Oman</strong> (in force 1 June 2026), the <strong>United Kingdom</strong> (15 July 2026) and <strong>New Zealand</strong> (20 October 2026) are listed by name and start date only: no preference existed under them before those days, and their product rules and schedules are not modelled here. The India–EU agreement is not in force.</p>
           <p>Money is handled as whole paise or centavos and rates as hundredths of a percent, rounded half-up — no floating-point drift. The shortlist and your market choice are kept in this browser's local storage and never leave your device.</p>
         </details>
 

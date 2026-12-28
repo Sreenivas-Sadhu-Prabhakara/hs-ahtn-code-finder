@@ -165,12 +165,16 @@
       { dest: "Sri Lanka", fta: "India–Sri Lanka Free Trade Agreement (ISFTA)", proof: "Certificate of origin under the ISFTA" },
       { dest: "SAARC members", fta: "Agreement on South Asian Free Trade Area (SAFTA)", proof: "Certificate of origin under SAFTA" },
       { dest: "Mauritius", fta: "India–Mauritius Comprehensive Economic Cooperation and Partnership Agreement (CECPA)", proof: "Certificate of origin under the CECPA" },
-      { dest: "EFTA (Switzerland, Norway, Iceland, Liechtenstein)", fta: "India–EFTA Trade and Economic Partnership Agreement (TEPA)", proof: "Origin proof as the TEPA specifies — check current rules" }
+      { dest: "EFTA (Switzerland, Norway, Iceland, Liechtenstein)", fta: "India–EFTA Trade and Economic Partnership Agreement (TEPA)", proof: "Origin proof as the TEPA specifies — check current rules" },
+      // In force 2026; sources in README. Not modelled beyond the name: product rules and rates are the schedule's.
+      { dest: "Oman", fta: "India–Oman Comprehensive Economic Partnership Agreement (CEPA)", from: "2026-06-01", proof: "Origin proof as the CEPA specifies — check the product rule and the tariff schedule" },
+      { dest: "United Kingdom", fta: "India–UK Comprehensive Economic and Trade Agreement (CETA)", from: "2026-07-15", proof: "Origin proof as the CETA specifies — check the product rule and the tariff schedule" },
+      { dest: "New Zealand", fta: "India–New Zealand Free Trade Agreement", from: "2026-10-20", proof: "Origin proof as the FTA specifies — check the product rule and the tariff schedule" }
     ],
     PH: [
       { dest: "ASEAN members", fta: "ASEAN Trade in Goods Agreement (ATIGA)", proof: "ATIGA Form D (e-Form D) or self-certification where allowed" },
       { dest: "China", fta: "ASEAN–China Free Trade Area (ACFTA)", proof: "Form E" },
-      { dest: "South Korea", fta: "ASEAN–Korea Free Trade Area (AKFTA); Philippines–Korea FTA — check whether in force", proof: "Form AK (AKFTA)" },
+      { dest: "South Korea", fta: "ASEAN–Korea Free Trade Area (AKFTA); Philippines–Korea FTA — reported in force from 31 December 2024, not confirmed from an official page: check", proof: "Form AK (AKFTA); the Philippines–Korea FTA's own origin proof if you use that one" },
       { dest: "Japan", fta: "ASEAN–Japan CEP (AJCEP) or Philippines–Japan EPA (PJEPA)", proof: "Form AJ (AJCEP) or the PJEPA certificate of origin" },
       { dest: "India", fta: "ASEAN–India Trade in Goods Agreement (AITIGA)", proof: "Form AI" },
       { dest: "Australia / New Zealand", fta: "ASEAN–Australia–New Zealand FTA (AANZFTA)", proof: "AANZFTA certificate of origin or as the agreement allows" },
@@ -180,7 +184,12 @@
     ]
   };
 
-  var api = { CHAPTERS: CHAPTERS, LINES: LINES, AGREEMENTS: AGREEMENTS };
+  // RoDTEP is notified only for a Let Export Order dated up to this day: DGFT Notification 41/2026-27
+  // (30 Sep 2026); CBIC Circular 55/2026-Customs (10 Dec 2026) makes the LEO date decide. No extension
+  // found on 29 Dec 2026. Move it when DGFT notifies one.
+  var RODTEP = { notifiedTo: "2026-12-31", source: "DGFT Notification 41/2026-27; CBIC Circular 55/2026-Customs" };
+
+  var api = { CHAPTERS: CHAPTERS, LINES: LINES, AGREEMENTS: AGREEMENTS, RODTEP: RODTEP };
   root.HSDATA = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

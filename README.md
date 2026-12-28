@@ -24,7 +24,9 @@ Live: <https://sreenivas-sadhu-prabhakara.github.io/hs-ahtn-code-finder/>
   (01–97, chapter 77 reserved, 98–99 national) and explains each level.
 - **Shortlist** with your own 8-digit national line and notes per candidate, saved in the
   browser, downloadable as CSV (formula-injection safe).
-- **RoDTEP estimate (India)**: rate % × FOB, limited by an optional cap per unit × quantity.
+- **RoDTEP estimate (India)**: rate % × FOB, limited by an optional cap per unit × quantity —
+  shown only for a Let Export Order up to 31 December 2026; later (or, with no LEO entered,
+  from 1 January 2027) the card says *scheme validity not confirmed* instead of an amount.
 - **Destination duty under an FTA**: pick the destination, see which agreement applies and
   what proof of origin it uses, enter MFN and preferential rates and see the duty saving.
 
@@ -42,8 +44,12 @@ would otherwise guess an HS code from a web search.
 | ITC-HS (DGFT) / First Schedule, Customs Tariff Act, 1975 (India) | 8-digit line structure; you enter the line from the current schedule |
 | AHTN 2022 (ASEAN) | 8-digit line structure; you enter the line from the current schedule |
 | RoDTEP, Appendix 4R / 4RE (Foreign Trade Policy) | Rate × FOB with per-unit cap — **rates are user inputs, check current rules** |
+| RoDTEP notified only for a **Let Export Order up to 31 December 2026**; the LEO date decides — DGFT Notification 41/2026-27 (30 Sep 2026), CBIC Circular 55/2026-Customs (10 Dec 2026). Sources: <https://taxguru.in/dgft/rodtep-scheme-extended-december-31-2026-dta-aa-sez-eou-exports.html>, <https://newsonair.gov.in/government-extends-rodtep-scheme-upto-31st-december-2026/>, <https://raspinternational.in/blog/rodtep-extended-december-2026/> (read 22 and 29 Dec 2026; no later extension found) | `RODTEP.notifiedTo` in `assets/data.js`; a later LEO, or today with none entered, shows "scheme validity not confirmed" |
 | India's FTAs/CEPAs (AITIGA, India–Japan CEPA, India–Korea CEPA, India–UAE CEPA, India–Australia ECTA, ISFTA, SAFTA, India–Mauritius CECPA, India–EFTA TEPA) | Destination → agreement → proof of origin; rates are user inputs |
-| ASEAN and Philippine agreements (ATIGA Form D, ACFTA Form E, AKFTA Form AK, AJCEP Form AJ, PJEPA, AIFTA Form AI, AANZFTA, RCEP, PH–EFTA FTA; EU GSP+ with REX) | Same; preferential rates are user inputs |
+| **India–Oman CEPA**, in force **1 June 2026** — <https://taxguru.in/custom-duty/customs-tariff-determination-origin-goods-comprehensive-economic-partnership-agreement-india-oman-rules-2026.html> | Listed with its start date; product rules and schedule not modelled — check them |
+| **India–UK CETA**, in force **15 July 2026** — <https://newsonair.gov.in/india-uk-comprehensive-economic-and-trade-agreement-comes-into-force-today/> | Same |
+| **India–New Zealand FTA**, in force **20 October 2026** — <https://openthemagazine.com/world/india-new-zealand-fta-comes-into-force-on-october-20-canada-deal-targeted-by-year-end>, tracker <https://india-briefing.com/news/india-fta-tracker-2026-updates-42864.html> (all read 22 Dec 2026). The India–EU agreement is **not** in force and is not listed | Same |
+| ASEAN and Philippine agreements (ATIGA Form D, ACFTA Form E, AKFTA Form AK, the Philippines–Korea FTA (reported in force from 31 December 2024 — not confirmed from an official page), AJCEP Form AJ, PJEPA, AIFTA Form AI, AANZFTA, RCEP, PH–EFTA FTA; EU GSP+ with REX) | Same; preferential rates are user inputs |
 
 ## Official sources
 
